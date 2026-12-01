@@ -10,7 +10,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useProfile } from '../../hooks/useProfile';
-import { AFSC_LIST } from '../../constants/afsc';
+import { AFSC_LIST, matchesAFSC } from '../../constants/afsc';
 import { Colors, Spacing, FontSize, Radius } from '../../constants/theme';
 
 export default function AFSCScreen() {
@@ -21,14 +21,10 @@ export default function AFSCScreen() {
     profile?.afsc ? { code: profile.afsc, title: profile.afscTitle ?? '' } : null
   );
 
-  const filtered = useMemo(() => {
-    const q = query.toLowerCase().trim();
-    if (!q) return AFSC_LIST;
-    return AFSC_LIST.filter(
-      (a) =>
-        a.code.toLowerCase().includes(q) || a.title.toLowerCase().includes(q)
-    );
-  }, [query]);
+  const filtered = useMemo(
+    () => AFSC_LIST.filter((a) => matchesAFSC(a, query)),
+    [query]
+  );
 
   const handleNext = async () => {
     if (!selected) return;
