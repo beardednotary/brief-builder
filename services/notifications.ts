@@ -5,6 +5,7 @@ import { Alert, Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import * as storage from './storage';
 import { ReminderSettings } from './storage';
+import { promptForDay } from '../constants/logPrompts';
 
 const CHANNEL_ID = 'reminders';
 const LOG_NUDGE_COUNT = 6;
@@ -12,25 +13,6 @@ const LOG_NUDGE_HOUR = 18; // 6 PM local
 const SCOD_HOUR = 9; // 9 AM local
 const SCOD_MILESTONES = [90, 60, 30, 14, 7]; // days before close-out
 const DAY_MS = 24 * 60 * 60 * 1000;
-
-const LOG_NUDGES: { title: string; body: string }[] = [
-  {
-    title: 'Log it while you remember',
-    body: 'What did you get done lately? Thirty seconds now saves you at EPB time.',
-  },
-  {
-    title: 'Anything worth an EPB statement?',
-    body: 'A task you led, a problem you fixed, a number you moved. Add it to your log.',
-  },
-  {
-    title: 'Your EPB is built all year',
-    body: "Drop in what you've done since your last entry before the details fade.",
-  },
-  {
-    title: 'Quick log check',
-    body: 'Training, inspections, extra duties, volunteer work. If it happened, log it.',
-  },
-];
 
 let configured = false;
 
@@ -131,10 +113,13 @@ export async function syncReminders(
   if (next <= now) {
     next = atHour(new Date(now.getTime() + DAY_MS), LOG_NUDGE_HOUR);
   }
+  // The prompt is picked from the date, not the loop index, so re-syncing
+  // keeps the same message on the same day and each reminder gets the next
+  // prompt in the list instead of always starting from the first.
   for (let i = 0; i < LOG_NUDGE_COUNT; i += 1) {
-    const when = new Date(next.getTime() + i * intervalMs);
-    const message = LOG_NUDGES[i % LOG_NUDGES.length];
-    await schedule(atHour(when, LOG_NUDGE_HOUR), message.title, message.body);
+    const when = atHour(new Date(next.getTime() + i * intervalMs), LOG_NUDGE_HOUR);
+    const message = promptForDay(when, settings.frequencyDays);
+    await schedule(when, message.title, message.body);
   }
 
   // Close-out countdown.

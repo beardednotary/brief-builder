@@ -52,9 +52,11 @@ Log what you did in 30 seconds, the day it happens. When your close-out date get
 
 LOG IT WHILE YOU REMEMBER IT
 • Quick entries: what you did, who it helped, and the numbers
+• No time to type? Tap the mic on your keyboard and talk it through. Rough notes are fine
 • Tag each entry to a Major Performance Area and an Airman Leadership Quality
-• Reminders, so a busy month does not go unrecorded
+• Reminders that ask about the wins that slip away: certifications, volunteer hours, additional duties
 • A countdown to your static close-out date, set by your rank
+• Share your whole log when your supervisor asks what you have been working on
 
 WRITE PERFORMANCE STATEMENTS, NOT OLD EPR BULLETS
 • AI writes two statement options from each log entry
@@ -68,7 +70,7 @@ BUILD ALL FOUR BLOCKS
 • Leading People
 • Managing Resources
 • Improving the Unit
-See which blocks are done and which still need a statement, then copy a finished block and paste it into myEval.
+See which blocks are done and which still need a statement, then copy a finished block and paste it into myEval, or share all four at once.
 
 MADE FOR ENLISTED AIRMEN
 • Every rank from AB to CMSgt
@@ -77,10 +79,10 @@ MADE FOR ENLISTED AIRMEN
 • Links to AFI 36-2406, AF Form 716 and the approved acronym list
 
 YOUR NOTES STAY ON YOUR PHONE
-There is no account and no sign-up. Your profile, log entries and EPB blocks are stored on your device. When you ask for a statement, that one entry is sent to an AI service to write it, and BriefBuilder does not keep it. Never enter classified or controlled information.
+There is no account and no sign-up. Your profile, log entries and EPB blocks are stored on your device, and leave it only when you share them. When you ask for a statement, that one entry is sent to an AI service to write it, and BriefBuilder does not keep it. Never enter classified or controlled information.
 
 FREE AND PRO
-Free: unlimited logging, the full EPB builder, reminders, and 5 AI-written statements.
+Free: unlimited logging, the full EPB builder, reminders, sharing, and 5 AI-written statements.
 Pro: unlimited AI writing, plus statements tuned to your AFSC. Choose monthly, annual, or a one-time lifetime purchase.
 Have a friend who is behind on their EPB? Share your code. They get a free month of Pro, and you get one when they write their first statement.
 
@@ -90,8 +92,19 @@ Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://dahvio.com/epb-builder-privacy
 ```
 
-2,585 / 4,000 (rechecked 2026-11-17 after removing two claims the app does not
-back up: editing a statement's text, and ALQ definitions).
+2,880 / 4,000 (2026-12-21, for 1.0.2: added keyboard dictation, memory-jog
+reminders and sharing. Earlier, 2026-11-17: removed two claims the app does
+not back up, editing a statement's text and ALQ definitions).
+
+### What's New (version 1.0.2)
+
+```
+Short on time? Tap the mic on your keyboard and talk through what you did. Rough notes are fine: the AI turns them into statements.
+
+Share your log or your EPB statements with your supervisor, or send them to yourself, from the Log and Builder tabs.
+
+Reminders and a new "Need an idea?" card now ask about the wins that are easy to forget: certifications, volunteer hours, additional duties and more.
+```
 
 ### What's New (version 1.0.0)
 
@@ -140,9 +153,11 @@ La app y las declaraciones están en inglés, igual que tu EPB en myEval.
 
 REGÍSTRALO MIENTRAS LO RECUERDAS
 • Registros rápidos: qué hiciste, a quién ayudó y los números
+• ¿Sin tiempo para escribir? Toca el micrófono de tu teclado y dicta. No tiene que quedar perfecto
 • Asigna cada registro a un Major Performance Area y a un Airman Leadership Quality
-• Recordatorios para que un mes ocupado no quede sin registrar
+• Recordatorios que te preguntan por lo que se olvida: certificaciones, horas de voluntariado, funciones adicionales
 • Cuenta regresiva a tu fecha de cierre (SCOD), según tu rango
+• Comparte todo tu registro cuando tu supervisor te pregunte en qué has trabajado
 
 DECLARACIONES DE DESEMPEÑO, NO LOS VIEJOS EPR BULLETS
 • La IA escribe dos opciones de declaración por cada registro
@@ -156,7 +171,7 @@ ARMA LOS CUATRO BLOQUES
 • Leading People
 • Managing Resources
 • Improving the Unit
-Ve qué bloques están listos y cuáles todavía necesitan una declaración, luego copia un bloque terminado y pégalo en myEval.
+Ve qué bloques están listos y cuáles todavía necesitan una declaración, luego copia un bloque terminado y pégalo en myEval, o comparte los cuatro de una vez.
 
 HECHA PARA AIRMEN ENLISTADOS
 • Todos los rangos, de AB a CMSgt
@@ -165,10 +180,10 @@ HECHA PARA AIRMEN ENLISTADOS
 • Enlaces a la AFI 36-2406, al AF Form 716 y a la lista oficial de acrónimos
 
 TUS NOTAS SE QUEDAN EN TU TELÉFONO
-No hay cuenta ni registro. Tu perfil, tus registros y tus bloques de EPB se guardan en tu dispositivo. Cuando pides una declaración, ese registro se envía a un servicio de IA para escribirla, y BriefBuilder no lo guarda. Nunca ingreses información clasificada o controlada.
+No hay cuenta ni registro. Tu perfil, tus registros y tus bloques de EPB se guardan en tu dispositivo y solo salen de él cuando los compartes. Cuando pides una declaración, ese registro se envía a un servicio de IA para escribirla, y BriefBuilder no lo guarda. Nunca ingreses información clasificada o controlada.
 
 GRATIS Y PRO
-Gratis: registros ilimitados, el constructor completo de EPB, recordatorios y 5 declaraciones escritas por IA.
+Gratis: registros ilimitados, el constructor completo de EPB, recordatorios, la opción de compartir y 5 declaraciones escritas por IA.
 Pro: escritura con IA ilimitada, con declaraciones adaptadas a tu AFSC. Elige mensual, anual o un pago único de por vida.
 ¿Tienes un amigo atrasado con su EPB? Comparte tu código. Tu amigo recibe un mes gratis de Pro, y tú recibes uno cuando escriba su primera declaración.
 
@@ -178,7 +193,17 @@ Términos de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeu
 Política de privacidad: https://dahvio.com/epb-builder-privacy
 ```
 
-2,841 / 4,000 (Applyra `check_metadata`, 2026-11-18).
+3,174 / 4,000 (2026-12-21, for 1.0.2; was 2,841 by Applyra `check_metadata`, 2026-11-18).
+
+### What's New (es-MX, version 1.0.2)
+
+```
+¿Sin tiempo? Toca el micrófono de tu teclado y cuenta lo que hiciste. No tiene que quedar perfecto: la IA lo convierte en declaraciones.
+
+Comparte tu registro o tus declaraciones de EPB con tu supervisor, o envíatelos a ti mismo, desde las pestañas Log y Builder.
+
+Los recordatorios y la nueva tarjeta "Need an idea?" ahora te preguntan por los logros que se olvidan fácilmente: certificaciones, horas de voluntariado, funciones adicionales y más.
+```
 
 Support URL, marketing URL and screenshots: same as English (U.S.).
 

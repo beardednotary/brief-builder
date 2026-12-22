@@ -13,6 +13,7 @@ import * as Clipboard from 'expo-clipboard';
 import { useEPBBlocks } from '../../hooks/useEPBBlocks';
 import { useProfile } from '../../hooks/useProfile';
 import { maybeRequestReview } from '../../services/review';
+import { formatEPB, shareText } from '../../services/share';
 import {
   MPA_DEFINITIONS,
   MPA_ORDER,
@@ -162,6 +163,9 @@ export default function BuilderScreen() {
     improving_the_unit: false,
   });
 
+  const { blocks } = useEPBBlocks();
+  const hasStatements = blocks.some((b) => b.statements.length > 0);
+
   const toggle = (mpa: MPA) =>
     setExpanded((prev) => ({ ...prev, [mpa]: !prev[mpa] }));
 
@@ -172,6 +176,16 @@ export default function BuilderScreen() {
           <Text style={styles.bannerHeading}>EPB Builder</Text>
           <Text style={styles.bannerSub}>4 blocks · 350 chars each</Text>
         </View>
+        {hasStatements && (
+          <TouchableOpacity
+            style={styles.shareBtn}
+            onPress={() => shareText(formatEPB(blocks), 'My EPB statements')}
+            activeOpacity={0.8}
+            accessibilityLabel="Share your EPB statements"
+          >
+            <Text style={styles.shareBtnText}>Share</Text>
+          </TouchableOpacity>
+        )}
       </View>
 
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
@@ -196,7 +210,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.md,
     paddingBottom: Spacing.lg,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
+  shareBtn: {
+    borderWidth: 1.5,
+    borderColor: 'rgba(255,255,255,0.5)',
+    borderRadius: Radius.sm,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm - 1.5,
+  },
+  shareBtnText: { color: '#fff', fontWeight: '700', fontSize: FontSize.sm, letterSpacing: 0.3 },
   bannerHeading: { fontSize: FontSize.xl, fontWeight: '800', color: '#fff', letterSpacing: -0.3 },
   bannerSub: { fontSize: FontSize.xs, color: 'rgba(255,255,255,0.55)', marginTop: 2, letterSpacing: 0.3 },
 

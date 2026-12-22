@@ -11,6 +11,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useLogEntries } from '../../hooks/useLogEntries';
 import { MPA_DEFINITIONS } from '../../constants/mpa';
+import { promptForDay } from '../../constants/logPrompts';
+import { formatLog, shareText } from '../../services/share';
 import { Colors, Spacing, FontSize, Radius, Shadow } from '../../constants/theme';
 import { LogEntry, MPA } from '../../types';
 
@@ -32,6 +34,8 @@ export default function LogScreen() {
   const router = useRouter();
   const { entries, deleteEntry } = useLogEntries();
   const [filter, setFilter] = useState<MPA | 'all'>('all');
+  // Changes once a day, so it is the same question every time they look today.
+  const idea = promptForDay(new Date());
 
   const filtered =
     filter === 'all' ? entries : entries.filter((e) => e.mpa === filter);
@@ -48,13 +52,25 @@ export default function LogScreen() {
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.heading}>Log</Text>
-        <TouchableOpacity
-          style={styles.addBtn}
-          onPress={() => router.push('/log/new')}
-          activeOpacity={0.8}
-        >
-          <Text style={styles.addBtnText}>+ New</Text>
-        </TouchableOpacity>
+        <View style={styles.headerActions}>
+          {entries.length > 0 && (
+            <TouchableOpacity
+              style={styles.shareBtn}
+              onPress={() => shareText(formatLog(entries), 'My accomplishment log')}
+              activeOpacity={0.8}
+              accessibilityLabel="Share your log"
+            >
+              <Text style={styles.shareBtnText}>Share</Text>
+            </TouchableOpacity>
+          )}
+          <TouchableOpacity
+            style={styles.addBtn}
+            onPress={() => router.push('/log/new')}
+            activeOpacity={0.8}
+          >
+            <Text style={styles.addBtnText}>+ New</Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
       {/* MPA filter chips */}
@@ -77,6 +93,17 @@ export default function LogScreen() {
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
         showsVerticalScrollIndicator={false}
+        ListHeaderComponent={
+          <TouchableOpacity
+            style={styles.ideaCard}
+            onPress={() => router.push('/log/new')}
+            activeOpacity={0.8}
+          >
+            <Text style={styles.ideaLabel}>Need an idea?</Text>
+            <Text style={styles.ideaQuestion}>{idea.question}</Text>
+            <Text style={styles.ideaLink}>Log it →</Text>
+          </TouchableOpacity>
+        }
         ListEmptyComponent={
           <View style={styles.empty}>
             <Text style={styles.emptyText}>No entries yet.</Text>
@@ -146,6 +173,33 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.sm,
   },
   addBtnText: { color: Colors.onAccent, fontWeight: '700', fontSize: FontSize.sm, letterSpacing: 0.3 },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
+  shareBtn: {
+    borderWidth: 1.5,
+    borderColor: 'rgba(255,255,255,0.5)',
+    borderRadius: Radius.sm,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm - 1.5,
+  },
+  shareBtnText: { color: '#fff', fontWeight: '700', fontSize: FontSize.sm, letterSpacing: 0.3 },
+  ideaCard: {
+    backgroundColor: Colors.accent + '1A',
+    borderWidth: 1,
+    borderColor: Colors.accent + '66',
+    borderRadius: Radius.md,
+    padding: Spacing.md,
+    marginBottom: Spacing.md,
+  },
+  ideaLabel: {
+    fontSize: FontSize.xs,
+    fontWeight: '700',
+    color: Colors.accentText,
+    textTransform: 'uppercase',
+    letterSpacing: 0.8,
+    marginBottom: 2,
+  },
+  ideaQuestion: { fontSize: FontSize.md, fontWeight: '600', color: Colors.text, marginBottom: Spacing.xs },
+  ideaLink: { fontSize: FontSize.sm, fontWeight: '700', color: Colors.primaryLight },
   filters: {
     flexDirection: 'row',
     paddingHorizontal: Spacing.lg,
