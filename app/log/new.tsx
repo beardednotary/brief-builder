@@ -131,6 +131,10 @@ export default function NewLogEntry() {
               textAlignVertical="top"
               autoFocus
             />
+            <Text style={styles.dictationHint}>
+              No time to type? Tap the mic on your keyboard and talk it through. Rough notes are
+              fine, the AI cleans them up.
+            </Text>
           </View>
         ) : (
           <View style={styles.section}>
@@ -283,6 +287,12 @@ const styles = StyleSheet.create({
     color: Colors.text,
     minHeight: 140,
     lineHeight: 22,
+  },
+  dictationHint: {
+    fontSize: FontSize.xs,
+    color: Colors.textMuted,
+    marginTop: Spacing.xs,
+    lineHeight: 16,
   },
   input: {
     backgroundColor: Colors.surface,
