@@ -8,6 +8,12 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/2e9ee1c7-ccd2-472f-9895-fcf5b0eeecf5"
+    },
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",

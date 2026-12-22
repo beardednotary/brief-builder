@@ -10,6 +10,7 @@ An iOS/Android app (React Native + Expo) that helps enlisted Air Force members p
 - Anthropic Claude API for AI writing (`claude-sonnet-5-5`), called through the Cloudflare Worker in `proxy/` — the app never holds the key
 - RevenueCat for IAP (monthly $3.99 / annual $14.99 / lifetime $24.99)
 - EAS Build + EAS Submit
+- EAS Update (`expo-updates`, from 1.0.2) for JS-only fixes: `npx eas-cli update --channel production --message "..."`. `runtimeVersion` uses the `appVersion` policy, so an update reaches only store builds with the same `version` in app.json. Bump `version` and ship a store build for any native change (new native package, permission, plugin). The update bundle inlines `EXPO_PUBLIC_*` values from the local `.env`, so keep it matching `eas.json`
 - TypeScript throughout
 - No backend beyond the Worker in `proxy/` — it is the AI proxy plus a small referral ledger (Cloudflare D1). Profile, log entries, and EPB content stay on the device.
 
