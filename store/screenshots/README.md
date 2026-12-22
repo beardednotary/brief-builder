@@ -61,6 +61,29 @@ To redo some slides or devices only: `render.ps1 -Slides "1,5" -Devices "ipad"`.
 To change a headline, edit `SLIDES` in `frame.html`; open `frame.html?n=1`
 (or `?n=1&d=ipad`) in a browser to preview.
 
+## Wide artwork (header and search results)
+
+Two landscape images in the same style as the WAPS Study ones: a headline on
+navy, two phones showing captures from `raw/`, and gold-edged cards that pull
+one number out of the screen. The phones' real status bars are painted over
+with a clean 9:41 one.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File store\screenshots\render-wide.ps1
+```
+
+- `out/wide/header_3840x1646.png`: product page header (21:9). Headline safe
+  area 1646 x 661 px, centred.
+- `out/wide/search_results_3840x2560.png`: search results (3:2). Headline
+  safe area 2168 x 1030 px, at (836, 765).
+
+Uses `raw/1.png` (Statement Writer), `raw/3.png` (Builder) and `raw/4.png`
+(Dashboard). Wording, card numbers and phone positions are at the top of the
+script in `wide.html`; the card numbers match the demo data, so change them
+if the captures change. Add `-Guides` to outline the safe areas (writes
+`*_guides.png` for checking, not for upload). Preview in a browser with
+`wide.html?v=header` or `wide.html?v=search` and the window at 1920 wide.
+
 ## iPad
 
 BriefBuilder supports iPad (`"supportsTablet": true` in `app.json`), so the
